@@ -123,6 +123,5 @@ func main() {
 		}
 		fmt.Fprintln(os.Stderr, waitErr)
 		os.Exit(1)
-		
 	}
 }
