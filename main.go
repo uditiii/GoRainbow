@@ -20,55 +20,51 @@ func rbg(i int) (int, int, int) {
 }
 
 func fire(i int) (int, int, int) {
-	// Red to yellow to white
 	if i%3 == 0 {
-		return 255, 0, 0 // red
+		return 255, 0, 0
 	} else if i%3 == 1 {
-		return 255, 165, 0 // orange
+		return 255, 165, 0
 	}
-	return 255, 255, 0 // yellow
+	return 255, 255, 0
 }
 
 func ocean(i int) (int, int, int) {
-	// Cyan to blue to purple
 	if i%3 == 0 {
-		return 0, 255, 255 // cyan
+		return 0, 255, 255
 	} else if i%3 == 1 {
-		return 0, 0, 255 // blue
+		return 0, 0, 255
 	}
-	return 75, 0, 130 // indigo
+	return 75, 0, 130
 }
 
 func forest(i int) (int, int, int) {
-	// Green shades
 	if i%3 == 0 {
-		return 0, 255, 0 // lime
+		return 0, 255, 0
 	} else if i%3 == 1 {
-		return 34, 139, 34 // forest green
+		return 34, 139, 34
 	}
-	return 0, 100, 0 // dark green
+	return 0, 100, 0
 }
 
 func sunset(i int) (int, int, int) {
-	// Orange to pink to purple
 	if i%3 == 0 {
-		return 255, 140, 0 // dark orange
+		return 255, 140, 0
 	} else if i%3 == 1 {
-		return 255, 105, 180 // hot pink
+		return 255, 105, 180
 	}
-	return 186, 85, 211 // medium orchid
+	return 186, 85, 211
 }
 
 type rainbowWriter struct {
-	dst      io.Writer
-	colorIdx int
+	dst       io.Writer
+	colorIdx  int
 	colorMode string
 	colorFunc func(int) (int, int, int)
 }
 
 func newRainbowWriter(w io.Writer, mode string) *rainbowWriter {
 	var colorFunc func(int) (int, int, int)
-	
+
 	switch mode {
 	case "fire":
 		colorFunc = fire
@@ -81,7 +77,7 @@ func newRainbowWriter(w io.Writer, mode string) *rainbowWriter {
 	default:
 		colorFunc = rbg
 	}
-	
+
 	return &rainbowWriter{dst: w, colorMode: mode, colorFunc: colorFunc}
 }
 
@@ -142,7 +138,7 @@ func (w *rainbowWriter) Write(p []byte) (int, error) {
 func main() {
 	colorMode := flag.String("c", "rbg", "Color mode: rbg, fire, ocean, forest, sunset")
 	flag.Parse()
-	
+
 	args := flag.Args()
 	if len(args) < 1 {
 		fmt.Fprintln(os.Stderr, "usage: gorainbow [-c colormode] <command> [args...]")
